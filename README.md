@@ -3,7 +3,7 @@
 ## 使い方
 
 **これをひらけばおしまい**
-https://noho134217728.github.io/keisan-note/
+https://honote1024.github.io/keisan-note/
 
  - 四則演算
  - 図形
