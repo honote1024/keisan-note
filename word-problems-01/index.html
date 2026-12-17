@@ -1,114 +1,1270 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>計算ノート｜文章題(1)</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#192d48;font:15px/1.7 Arial,"Yu Gothic",Meiryo,sans-serif}main{display:grid;grid-template-columns:190px minmax(0,1040px);gap:24px;max-width:1310px;margin:26px auto;padding:0 20px}aside{position:sticky;top:22px;align-self:start;background:white;border:1px solid #dbe2ec;padding:15px;border-radius:12px}nav{display:grid;gap:5px;margin-bottom:20px}button{font:inherit;font-weight:600;color:inherit;cursor:pointer;width:100%;padding:10px 4px;background:white;border:1px solid #ccd7e4;border-radius:7px}nav button{border-color:transparent;text-align:left;padding-left:12px}small{margin-right:11px;font:12px Arial;opacity:.75}button:hover{background:#edf4ff}button[aria-pressed=true]{color:#174ab1;background:#e7efff}#show{background:#2454bc;color:white}#print{margin-top:9px}.reset{margin-top:38px;border-top:1px solid #dce3eb;padding-top:20px}.reset button{color:#914637;font-size:14px}
-article{background:white;padding:3%;box-shadow:0 3px 19px #2038500c;border:1px solid #dae1eb}header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;padding-bottom:12px;margin-bottom:15px;font-size:13px}h1{font-size:21px;margin:0}section{display:grid;grid-template-columns:1fr 1fr}.lesson{padding-right:6%;border-right:1px solid #cfd9e6;display:grid;grid-template-rows:1fr 1fr}.example{border-top:1px solid #b9c9dc;padding-top:20px}h2{margin:0 0 12px;font-size:19px}h2 b{font-size:.74em;margin-right:12px;color:#2454bc}svg{display:block;width:100%;margin:16px auto;max-height:205px;font:15px Arial,sans-serif}ol{margin:0;padding-left:1.6em}li{margin-bottom:10px;padding-left:4px}li::marker,.answer,strong{color:#174da3;font-weight:bold}.qs{padding-left:5%;display:grid;grid-template-rows:repeat(10,1fr)}.q{position:relative;padding:7px 0 8px 28px;min-height:126px;border-bottom:1px solid #dce3ed;font-size:14px}.q b{position:absolute;left:0;color:#61758e;font:14px/1.7 Arial}.answer{font-size:.94em;margin-top:5px}.result{background:#f0f5fd;padding:14px 18px;line-height:2}.paper{display:none}
-@media screen and (max-width:1050px){main{display:block;margin:12px auto;padding:0 10px}aside{position:static;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap}nav{width:100%;grid-template-columns:repeat(3,1fr);margin:0}aside>button,.reset{width:auto;padding:7px 12px}#print,.reset{margin:0}.reset{margin-left:auto;padding:0;border:0}.reset button{padding:8px}button{font-size:13px}}
-@media screen and (max-width:680px){section{display:block}.lesson{border:0;padding:0;display:block}.example{margin:20px 0}.qs{padding:0}.q{min-height:105px}h1{font-size:17px}header{flex-wrap:wrap}small{display:none}nav button{text-align:center;padding:7px 0}aside{padding:8px}article{padding:16px}}
-@page{size:A4 portrait;margin:10mm}
-@media print{body{background:white;font-size:9.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{display:none}.paper{display:block}article{padding:0;box-shadow:none;border:0;height:275mm}article+article{break-before:page}header{height:11mm;margin:0 0 3mm;padding:0 0 2mm;font-size:9pt}h1{font-size:14pt}section{height:260mm}.q{min-height:0;font-size:8.8pt;line-height:1.45;padding:1.5mm 0 0 5mm}.q b{font-size:8pt}.answer{margin-top:1mm;font-size:8.4pt}h2{font-size:12pt;margin-bottom:3mm}svg{height:40mm;margin:3mm auto}.example{padding-top:4mm}.result{padding:2mm 3mm}li{margin-bottom:2mm}}
-.answer{display:flex;align-items:center;gap:3%}.mini{width:36%;flex:none;margin:0;font-size:13px}.qs,.lesson{min-width:0}
-@media print{.answer{font-size:7.8pt;line-height:1.3;margin-top:.5mm}.mini{height:9mm;width:30%}.paper article+article .q{font-size:8.1pt;line-height:1.3;padding-top:1mm}.paper article+article .qs{grid-template-rows:repeat(10,auto)}}
-</style>
-<main><aside><nav></nav><button id="show">解答を表示</button><button id="print">印刷</button><div class="reset"><button id="reset">問題のリセット</button></div></aside><div id="view"></div></main><div class="paper"></div>
-<script>const names=['線分図','面積図','てんびん図','ダイヤグラム','ベン図','樹形図・表']
-const lessons=[
-['左端をそろえて、比べる量を横線で表します。','長い方の線が短い方の右端からはみ出した部分が差です。合計から差を引くと、短い方の2倍になります。','比が分かるときは、同じ長さの目もりに区切り、何個分かを数えます。','姉と弟は合わせて36枚のカードを持っています。姉の方が8枚多いとき、姉は何枚持っていますか。','姉の多い分を取り除きます。','弟の2倍　36 − 8 ＝ 28（枚）','弟の枚数　28 ÷ 2 ＝ 14（枚）','姉の枚数　14 ＋ 8 ＝ 22枚'],
-['横を個数、縦を1個の値段にします。長方形の面積が代金です。','全部を安い方と考え、低い方の高さに横線を引きます。','上にはみ出す長方形の面積を、値段の差で割ると、高い方の個数が分かります。','80円の鉛筆と120円のペンを合わせて10本買い、960円払いました。ペンは何本ですか。','全部を鉛筆とした代金との差に注目します。','全部鉛筆　80 × 10 ＝ 800（円）','差の面積　960 − 800 ＝ 160（円）','ペン　160 ÷（120 − 80）＝ 4本'],
-['小さい値を左、大きい値を右に置き、平均を支点にします。','それぞれの値と平均との差を、支点からの距離として書きます。','左右で「量 × 距離」が等しくなります。量の比は、距離の比を逆にしたものです。','4％と10％の食塩水を混ぜて、6％の食塩水を300g作ります。4％の食塩水は何g必要ですか。','平均に近い4％の方を多く使います。','距離の比　（6 − 4）：（10 − 6）＝ 2：4','重さの比　4：2 ＝ 2：1','4％の食塩水　300 ÷ 3 × 2 ＝ 200g'],
-['横に時間、縦に家からの距離をとります。出発する時刻と場所に点を打ちます。','進む向きに合わせて線を引きます。速いほど傾きは急になり、止まっている間は横線になります。','線の交点は同じ時刻に同じ場所にいることを表します。交点から下に線を引き、時刻を読みます。','1200m離れた家と駅から、兄は家から毎分80m、妹は駅から毎分40mで同時に向かい合って歩きます。何分後に出会いますか。','交点までに進んだ道のりの和は1200mです。','1分で縮まる距離　80 ＋ 40 ＝ 120（m）','出会うまで　1200 ÷ 120 ＝ 10分','家からの距離　80 × 10 ＝ 800m'],
-['全員を長方形で囲み、2つの条件を円で表します。','両方に当てはまる人数を、重なりに先に入れます。各円の人数からその数を引くと、片方だけの人数です。','円の外はどちらにも当てはまらない人です。4つの部分の和が全員の人数になります。','40人のうち、犬が好きな人は23人、猫が好きな人は19人で、両方好きな人は8人です。どちらも好きでない人は何人ですか。','重なりの8人を二度数えないようにします。','犬だけ　23 − 8 ＝ 15（人）','猫だけ　19 − 8 ＝ 11（人）','どちらも好きでない　40 − 15 − 8 − 11 ＝ 6人'],
-['最初に選べるものを順に並べ、そこから次に選べるものへ枝を伸ばします。','同じものを使えない場合は、すでに選んだものを次の枝から外します。','枝の先を数えます。表にするときは、行を最初の選択、列を次の選択とし、使えないマスを消します。','1、2、3のカードが1枚ずつあります。2枚を並べてできる2けたの整数は何通りですか。','十の位を先に決め、残った数字を並べます。','十の位が1　12、13','十の位が2　21、23　／　3　31、32','全部で　2 × 3 ＝ 6通り']]
-const B='#2662aa',O='#ac501e',N='#253e5c',F='#dbeafc',G='#ffe4ce'
-function fig(i,e){
-let s='',t=(x,y,v,c=N)=>s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+v+'</text>',l=(x,y,X,Y,c=N,d='')=>s+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'"/>',r=(x,y,w,h,f,c)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" stroke="'+c+'" stroke-width="1.6"/>'
-if(i===0){for(let j=0;j<2;j++){let y=42+j*63;t(34,y+18,(e?['姉','弟']:['多い方','少ない方'])[j]);r(74,y,168,26,F,B);t(158,y+18,e?'14枚':'同じ長さ',B)}r(242,42,96,26,G,O);t(290,60,e?'8枚':'差',O);l(242,70,242,140,N,'4 4');t(202,22,e?'合計 36枚':'合計 ＝ 短い方の2倍 ＋ 差')}
-if(i===1){r(70,63,255,76,F,B);r(223,25,102,38,G,O);l(70,63,325,63,N,'4 4');t(38,68,e?'80円':'安い方');t(38,30,e?'120円':'高い方');l(70,25,221,25,N,'3 4');t(274,49,e?'160円':'差の面積',O);t(194,105,e?'800円':'全部を安い方にした代金',B);t(195,162,e?'合わせて10本':'全体の個数');t(274,17,e?'4本':'高い方の数')}
-if(i===2){l(24,91,350,91);r(48,34,52,56,F,B);r(287,62,52,28,G,O);t(74,24,e?'200g':'左の量',B);t(313,52,e?'100g':'右の量',O);s+='<path d="M154 92L140 115H168Z" fill="#526987"/>';t(74,115,e?'4％':'小');t(154,137,e?'6％':'平均');t(313,115,e?'10％':'大');t(114,82,e?'2':'差',B);t(232,82,e?'4':'差',O);t(189,163,e?'200 × 2 ＝ 100 × 4':'左の量 × 左の差 ＝ 右の量 × 右の差')}
-if(i===3){l(68,19,68,140);l(68,140,345,140);l(68,140,278,20,B);l(68,20,334,96,O);l(208,60,208,140,N,'4 3');l(68,60,208,60,N,'4 3');s+='<circle cx="208" cy="60" r="4" fill="#172744"/>';t(33,25,e?'1200m':'駅');t(33,65,e?'800m':'位置');t(36,144,'家');t(208,161,e?'10分':'出会う時刻');t(316,161,'時間');t(303,29,e?'兄':'家から',B);t(302,113,e?'妹':'駅から',O)}
-if(i===4){r(12,7,350,157,'white',N);for(let j=0;j<2;j++)s+='<circle cx="'+(139+j*96)+'" cy="87" r="68" fill="'+[B,O][j]+'" fill-opacity=".10" stroke="'+[B,O][j]+'" stroke-width="2"/>';[e?'15人':'左だけ',e?'8人':'両方',e?'11人':'右だけ'].forEach((v,j)=>t(113+74*j,93,v));t(57,31,e?'犬 23人':'条件Ａ',B);t(313,31,e?'猫 19人':'条件Ｂ',O);t(310,153,e?'6人':'どちらもない')}
-if(i===5){for(let j=0;j<3;j++){let y=38+j*51;l(25,89,94,y,B);t(108,y+5,e?j+1:'ABC'[j],B);[0,1,2].filter(k=>k!==j).forEach((k,m)=>{let z=y+13*(2*m-1);l(122,y,210,z,O);t(225,z+5,e?k+1:'ABC'[k],O);t(306,z+5,e?10*(j+1)+k+1:'ABC'[j]+'ABC'[k])})}t(55,14,e?'十の位':'1つ目');t(182,14,e?'一の位':'2つ目')}
-return '<svg viewBox="0 0 375 172" role="img" aria-label="'+names[i]+(e?'の例':'の描き方')+'">'+s+'</svg>'}
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)]
-function make(i,j){
-let x=R(6,21),y=R(3,12),n=x+y,p=R(2,5),q=p+R(1,4),k=R(3,9),a=10*p,b=10*q,h=a*x+b*y
-if(i===0){
-let [u,v,z]=[['赤い玉','白い玉','個'],['兄のカード','弟のカード','枚'],['赤いリボン','青いリボン','cm'],['姉の貯金','妹の貯金','円'],['午前の来場者','午後の来場者','人']][j%5],f=j%5===3?100:1,A=x*f,D=y*f
-if(j<4)return [u+'と'+v+'は合わせて'+(2*A+D)+z+'で、'+u+'の方が'+D+z+(z==='cm'?'長いです。':'多いです。')+(j%2?v:u)+'は何'+z+'ですか。','（'+(2*A+D)+(j%2?' − ':' ＋ ')+D+'）÷ 2 ＝ '+(j%2?A:A+D)+z]
-let m=j<7?1:p,M=j<7?p:q,d=j%2===0
-return [u+'と'+v+'の比は'+M+'：'+m+'で、'+(d?'差は':'合計は')+(d?M-m:M+m)*A+z+'です。'+(j%3?v:u)+'は何'+z+'ですか。',(d?M-m:M+m)*A+' ÷（'+M+(d?' − ':' ＋ ')+m+'）× '+(j%3?m:M)+' ＝ '+A*(j%3?m:M)+z]}
-if(i===1){
-let [u,v,z]=[['鉛筆','ペン','本'],['あめ','チョコ','個'],['はがき','切手','枚'],['みかん','りんご','個'],['ノート','絵本','冊']][j%5]
-if(j===3||j===7)return ['つるとかめが合わせて'+n+'匹いて、足は全部で'+(2*x+4*y)+'本です。'+(j===3?'かめ':'つる')+'は何匹ですか。',(j===3?'（'+(2*x+4*y)+' − 2 × '+n:'（4 × '+n+' − '+(2*x+4*y))+'）÷ 2 ＝ '+(j===3?y:x)+'匹']
-if(j>=8){let m=R(61,78),l=m-y,H=m+x;return ['テストで、平均'+l+'点の組と平均'+H+'点の組が合わせて'+n+'人います。全員の平均は'+m+'点です。平均'+H+'点の組は何人ですか。','（'+m+' − '+l+'）× '+n+' ÷（'+H+' − '+l+'）＝ '+y+'人']}
-return [a+'円の'+u+'と'+b+'円の'+v+'を計'+n+z+'買うと、代金は'+h+'円でした。'+(j%2?u:v)+'は何'+z+'買いましたか。',(j%2?'（'+b+' × '+n+' − '+h:'（'+h+' − '+a+' × '+n)+'）÷ '+(b-a)+' ＝ '+(j%2?x:y)+z]}
-if(i===2){
-let d=R(1,4),g=d+R(1,4),low=j%2?R(55,72):R(2,6),mid=low+d,high=mid+g,w=j%2?k:10*k,T=w*(d+g),z=j%2?'人':'g',L=j%3!==1
-let question=j%2?'平均'+low+'点のA組と平均'+high+'点のB組は計'+T+'人で、全体の平均は'+mid+'点です。'+(L?'A':'B')+'組は何人ですか。':low+'％と'+high+'％の食塩水を混ぜ、'+mid+'％の食塩水を'+T+'g作ります。'+(L?low:high)+'％の食塩水は何g使いますか。'
-return [question,'量の比 '+g+'：'+d+'　'+T+' ÷ '+(g+d)+' × '+(L?g:d)+' ＝ '+w*(L?g:d)+z]}
-if(i===3){
-let v=R(4,7)*10,V=v+10*p,t=R(6,18),D=(v+V)*t
-if(j<4)return [D+'m離れた家と駅から、兄は家から毎分'+V+'m、妹は駅から毎分'+v+'mで同時に向かい合って歩きます。'+(j%2?'出会うまでに兄は何m進みますか。':'何分後に出会いますか。'),D+' ÷（'+V+' ＋ '+v+'）'+(j%2?'× '+V:'')+' ＝ '+(j%2?t*V+'m':t+'分')]
-if(j<8){let delay=p*k;return ['妹が毎分'+v+'mで家を出て、'+delay+'分後に兄が同じ道を毎分'+V+'mで追います。'+(j%2?'家から何mの所で追いつきますか。':'兄の出発から何分後に追いつきますか。'),v+' × '+delay+' ÷ '+(V-v)+(j%2?' × '+V:'')+' ＝ '+(j%2?v*k*V/10+'m':v*k/10+'分')]}
-return ['家から'+(D+v*k)+'m離れた駅へ毎分'+v+'mで歩き始めました。'+k+'分後、兄が駅から毎分'+V+'mで向かってきました。兄の出発から何分後に出会いますか。','（'+(D+v*k)+' − '+v+' × '+k+'）÷ '+(v+V)+' ＝ '+t+'分']}
-if(i===4){
-let [u,v]=[['犬','猫'],['野球','サッカー'],['算数','国語'],['夏','冬'],['りんご','みかん']][j%5],A=x+k,B=y+k,T=n+k+p,U=n+k
-let base=T+'人のうち、'+u+'が好きな人は'+A+'人、'+v+'が好きな人は'+B+'人です。'
-return [base+[ '両方好きな人が'+k+'人なら、どちらも好きでない人は何人ですか。','どちらも好きでない人が'+p+'人なら、両方好きな人は何人ですか。','両方好きな人が'+k+'人なら、片方だけ好きな人は何人ですか。','どちらも好きでない人が'+p+'人なら、'+u+'だけが好きな人は何人ですか。','両方好きな人が'+k+'人なら、少なくとも一方が好きな人は何人ですか。'][j%5],[T+' −（'+A+' ＋ '+B+' − '+k+'）＝ '+p,A+' ＋ '+B+' −（'+T+' − '+p+'）＝ '+k,A+' ＋ '+B+' − 2 × '+k+' ＝ '+n,T+' − '+p+' − '+B+' ＝ '+x,A+' ＋ '+B+' − '+k+' ＝ '+U][j%5]+'人']}
-let m=R(4,7),digits=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5).slice(0,m).sort(),ev=digits.filter(z=>z%2===0).length
-if(j<2)return [(j?'シャツが'+p+'種類、ズボンが'+q+'種類':'パンが'+p+'種類、飲み物が'+q+'種類')+'あります。それぞれ1種類ずつ選ぶ方法は何通りですか。',p+' × '+q+' ＝ '+p*q+'通り']
-if(j<5){let z=j===2?2:3;return [digits.join('、')+'のカードが1枚ずつあります。'+z+'枚を並べてできる'+z+'けたの整数は何通りですか。',m+' × '+(m-1)+(z===3?' × '+(m-2):'')+' ＝ '+m*(m-1)*(z===3?m-2:1)+'通り']}
-if(j===5||j===6){let c=j===5?ev:m-ev;if(!c)return make(i,j);return [digits.join('、')+'のカードが1枚ずつあります。2枚を並べてできる2けたの'+(j===5?'偶数':'奇数')+'は何通りですか。','一の位から決めると、'+c+' × '+(m-1)+' ＝ '+c*(m-1)+'通り']}
-if(j===7)return ['0から'+m+'までの数字のカードが1枚ずつあります。2枚を並べてできる2けたの整数は何通りですか。','十の位に0は使えないので、'+m+' × '+m+' ＝ '+m*m+'通り']
-if(j===8)return [m+'人の中から、図書係を2人選びます。選び方は何通りですか。','順番を区別しないので、'+m+' × '+(m-1)+' ÷ 2 ＝ '+m*(m-1)/2+'通り']
-let sum=R(5,10),pairs=[];for(let a=1;a<=6;a++)if(sum-a>0&&sum-a<=6)pairs.push('('+a+','+(sum-a)+')')
-return ['赤と白のさいころを1個ずつ投げます。出た目の和が'+sum+'になる組み合わせは何通りですか。',pairs.join(' ')+' の'+pairs.length+'通り']}
-const $=s=>document.querySelector(s),cache=[]
-let mode=0,show=false
-function fresh(){let set=[],old=cache[mode]||[];for(let j=0;j<10;j++){let a;do{a=make(mode,j)}while(set.some(b=>b[0]===a[0])||old[j]?.[0]===a[0]);set.push(a)}cache[mode]=set}
-function mini(i,j,Q,A){
-let nums=str=>str.match(/\d+/g).map(Number),a=nums(Q),b=nums(A),ans=b.at(-1),[u,v,w,z]=a,S=''
-function line(x,y,X,Y,c=N,d=''){S+='<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="1.6" stroke-dasharray="'+d+'"/>'}
-function label(x,y,val,c=N){S+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+val+'</text>'}
-function box(x,y,W,H,f=F,c=B){S+='<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" fill="'+f+'" stroke="'+c+'"/>'}
-if(i===0){
-let m=j<4?(u-v)/2:w/(j%2?u+v:u-v)*v,M=j<4?m+v:m*u/v,L=138*m/M
-box(9,4,L,10);box(9+L,4,138-L,10,G,O);box(9,33,L,10)
-if(j>=4)for(let k=1;k<u;k++){line(9+138*k/u,4,9+138*k/u,14);if(k<v)line(9+138*k/u,33,9+138*k/u,43)}
-label(9+L/2,28,m,B);label(78+L/2,28,'＋'+(M-m),O)
-}
-if(i===1){
-let [l,h,n]=[u,v,w],count=j%2?n-ans:ans
-if(j===3||j===7){l=2;h=4;n=u;count=j===3?ans:n-ans}
-if(j>=8)count=ans
-let X=29+118*(1-count/n),Y=4+30*(h-l)/h
-box(29,Y,118,34-Y);box(X,4,147-X,Y-4,G,O);line(29,4,X,4,N,'3 3');label(13,12,h);label(13,37,l);label(29+(X-29)/2,51,n-count,B);label((147+X)/2,51,count,O)
-}
-if(i===2){
-let mid=j%2?z:w,T=j%2?w:z,X=16+124*(mid-u)/(v-u)
-line(16,22,140,22);line(X,22,X-5,33);line(X,22,X+5,33)
-label(16,14,T*b[0]/(b[0]+b[1]),B);label(140,14,T*b[1]/(b[0]+b[1]),O)
-label(16,47,u);label(X,47,mid);label(140,47,v)
-}
-if(i===3){
-let chase=j>=4&&j<8,delay=j<4?0:chase?v:w,slow=j<4?w:chase?u:v,fast=j<4?v:chase?w:z,time=chase?slow*delay/(fast-slow):(u-delay*slow)/(slow+fast),X=10+101*delay/(delay+time),Y=chase?10:45-39*slow*(time+delay)/u
-line(10,3,10,45);line(10,45,149,45);line(10,45,111,Y,chase?O:B);line(X,chase?45:6,111,Y,chase?B:O);if(!chase&&delay)line(10,6,X,6,O,'3 2');line(111,Y,111,45,N,'3 2');label(111,57,(time+delay)+'分');if(delay)label(X,57,delay)
-}
-if(i===4){
-let c=[z,v+w-u+z,z,v+w-u+z,z][j%5]
-box(2,1,152,55,'white',N)
-for(let k=0;k<2;k++)S+='<ellipse cx="'+(49+40*k)+'" cy="28" rx="39" ry="24" stroke="'+[B,O][k]+'" fill="'+[B,O][k]+'" fill-opacity=".08"/>'
-label(36,33,v-c);label(69,33,c);label(102,33,w-c);label(139,48,u-v-w+c)
-}
-if(i===5){
-if(j===9){for(let k=1;k<=6;k++){let x=13+26*(k-1);box(x-12,6,24,21);box(x-12,27,24,21,G,O);label(x,21,k);label(x,42,u-k>0&&u-k<=6?u-k:'–')}}
-else{let factors=b.slice(0,-1),L=factors.length===3&&j!==8?48:73
-factors.slice(0,j===8?2:3).forEach((n,k)=>{let x=6+k*L;for(let h=0;h<n;h++)line(x,28,x+L-12,15+29*(h+.5)/n,k%2?O:B);label(x+L/2,12,n+'通り')})}
-}
-return '<svg class="mini" viewBox="0 0 156 59" aria-hidden="true">'+S+'</svg>'}
-function page(ans){
-let d=lessons[mode]
-return '<article><header><h1>計算ノート｜文章題(1)</h1>'+(ans?'解答':'名前　__________________')+'</header><section><div class="lesson"><div><h2><b>0'+(mode+1)+'</b>'+names[mode]+'のかき方</h2>'+fig(mode,false)+'<ol>'+d.slice(0,3).map(v=>'<li>'+v+'</li>').join('')+'</ol></div><div class="example"><h2>例題</h2>'+d[3]+fig(mode,true)+'<p>'+d[4]+'</p><div class="result">'+d.slice(5,7).join('<br>')+'<br><strong>'+d[7]+'</strong></div></div></div><div class="qs">'+cache[mode].map(([q,a],j)=>'<div class="q"><b>'+(j+1)+'</b>'+q+(ans?'<div class="answer">'+mini(mode,j,q,a)+'<span>'+a+'</span></div>':'')+'</div>').join('')+'</div></section></article>'}
-function render(){if(!cache[mode])fresh();document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));$('#view').innerHTML=page(show);$('.paper').innerHTML=page(false)+page(true);$('#show').textContent=show?'問題を表示':'解答を表示'}
-names.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML='<small>0'+(i+1)+'</small>'+n;b.onclick=()=>{if(i!==mode){mode=i;show=false;render()}};$('nav').append(b)})
-$('#show').onclick=()=>{show=!show;render()};$('#print').onclick=()=>window.print();$('#reset').onclick=()=>{if(confirm(names[mode]+'の10問を新しい問題に入れ替えますか？')){fresh();show=false;render()}};render()
-</script></html>
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>計算ノート｜文章題(1)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf1f6;
+      color: #192d48;
+      font:
+        15px/1.7 Arial,
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1040px);
+      gap: 24px;
+      max-width: 1310px;
+      margin: 26px auto;
+      padding: 0 20px;
+    }
+    aside {
+      position: sticky;
+      top: 22px;
+      align-self: start;
+      background: white;
+      border: 1px solid #dbe2ec;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    nav {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: inherit;
+      cursor: pointer;
+      width: 100%;
+      padding: 10px 4px;
+      background: white;
+      border: 1px solid #ccd7e4;
+      border-radius: 7px;
+    }
+    nav button {
+      border-color: transparent;
+      text-align: left;
+      padding-left: 12px;
+    }
+    small {
+      margin-right: 11px;
+      font: 12px Arial;
+      opacity: 0.75;
+    }
+    button:hover {
+      background: #edf4ff;
+    }
+    button[aria-pressed="true"] {
+      color: #174ab1;
+      background: #e7efff;
+    }
+    #show {
+      background: #2454bc;
+      color: white;
+    }
+    #print {
+      margin-top: 9px;
+    }
+    .reset {
+      margin-top: 38px;
+      border-top: 1px solid #dce3eb;
+      padding-top: 20px;
+    }
+    .reset button {
+      color: #914637;
+      font-size: 14px;
+    }
+    article {
+      background: white;
+      padding: 3%;
+      box-shadow: 0 3px 19px #2038500c;
+      border: 1px solid #dae1eb;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .lesson {
+      padding-right: 6%;
+      border-right: 1px solid #cfd9e6;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+    .example {
+      border-top: 1px solid #b9c9dc;
+      padding-top: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    h2 b {
+      font-size: 0.74em;
+      margin-right: 12px;
+      color: #2454bc;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 16px auto;
+      max-height: 205px;
+      font:
+        15px Arial,
+        sans-serif;
+    }
+    ol {
+      margin: 0;
+      padding-left: 1.6em;
+    }
+    li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+    li::marker,
+    .answer,
+    strong {
+      color: #174da3;
+      font-weight: bold;
+    }
+    .qs {
+      padding-left: 5%;
+      display: grid;
+      grid-template-rows: repeat(10, 1fr);
+    }
+    .q {
+      position: relative;
+      padding: 7px 0 8px 28px;
+      min-height: 126px;
+      border-bottom: 1px solid #dce3ed;
+      font-size: 14px;
+    }
+    .q b {
+      position: absolute;
+      left: 0;
+      color: #61758e;
+      font: 14px/1.7 Arial;
+    }
+    .answer {
+      font-size: 0.94em;
+      margin-top: 5px;
+    }
+    .result {
+      background: #f0f5fd;
+      padding: 14px 18px;
+      line-height: 2;
+    }
+    .paper {
+      display: none;
+    }
+    @media screen and (max-width: 1050px) {
+      main {
+        display: block;
+        margin: 12px auto;
+        padding: 0 10px;
+      }
+      aside {
+        position: static;
+        margin-bottom: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      nav {
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+      }
+      aside > button,
+      .reset {
+        width: auto;
+        padding: 7px 12px;
+      }
+      #print,
+      .reset {
+        margin: 0;
+      }
+      .reset {
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+      }
+      .reset button {
+        padding: 8px;
+      }
+      button {
+        font-size: 13px;
+      }
+    }
+    @media screen and (max-width: 680px) {
+      section {
+        display: block;
+      }
+      .lesson {
+        border: 0;
+        padding: 0;
+        display: block;
+      }
+      .example {
+        margin: 20px 0;
+      }
+      .qs {
+        padding: 0;
+      }
+      .q {
+        min-height: 105px;
+      }
+      h1 {
+        font-size: 17px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      small {
+        display: none;
+      }
+      nav button {
+        text-align: center;
+        padding: 7px 0;
+      }
+      aside {
+        padding: 8px;
+      }
+      article {
+        padding: 16px;
+      }
+    }
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background: white;
+        font-size: 9.5pt;
+        line-height: 1.55;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      main {
+        display: none;
+      }
+      .paper {
+        display: block;
+      }
+      article {
+        padding: 0;
+        box-shadow: none;
+        border: 0;
+        height: 275mm;
+      }
+      article + article {
+        break-before: page;
+      }
+      header {
+        height: 11mm;
+        margin: 0 0 3mm;
+        padding: 0 0 2mm;
+        font-size: 9pt;
+      }
+      h1 {
+        font-size: 14pt;
+      }
+      section {
+        height: 260mm;
+      }
+      .q {
+        min-height: 0;
+        font-size: 8.8pt;
+        line-height: 1.45;
+        padding: 1.5mm 0 0 5mm;
+      }
+      .q b {
+        font-size: 8pt;
+      }
+      .answer {
+        margin-top: 1mm;
+        font-size: 8.4pt;
+      }
+      h2 {
+        font-size: 12pt;
+        margin-bottom: 3mm;
+      }
+      svg {
+        height: 40mm;
+        margin: 3mm auto;
+      }
+      .example {
+        padding-top: 4mm;
+      }
+      .result {
+        padding: 2mm 3mm;
+      }
+      li {
+        margin-bottom: 2mm;
+      }
+    }
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 3%;
+    }
+    .mini {
+      width: 36%;
+      flex: none;
+      margin: 0;
+      font-size: 13px;
+    }
+    .qs,
+    .lesson {
+      min-width: 0;
+    }
+    @media print {
+      .answer {
+        font-size: 7.8pt;
+        line-height: 1.3;
+        margin-top: 0.5mm;
+      }
+      .mini {
+        height: 9mm;
+        width: 30%;
+      }
+      .paper article + article .q {
+        font-size: 8.1pt;
+        line-height: 1.3;
+        padding-top: 1mm;
+      }
+      .paper article + article .qs {
+        grid-template-rows: repeat(10, auto);
+      }
+    }
+  </style>
+  <main>
+    <aside>
+      <nav></nav>
+      <button id="show">解答を表示</button><button id="print">印刷</button>
+      <div class="reset"><button id="reset">問題のリセット</button></div>
+    </aside>
+    <div id="view"></div>
+  </main>
+  <div class="paper"></div>
+  <script>
+    const names = [
+      "線分図",
+      "面積図",
+      "てんびん図",
+      "ダイヤグラム",
+      "ベン図",
+      "樹形図・表",
+    ];
+    const lessons = [
+      [
+        "左端をそろえて、比べる量を横線で表します。",
+        "長い方の線が短い方の右端からはみ出した部分が差です。合計から差を引くと、短い方の2倍になります。",
+        "比が分かるときは、同じ長さの目もりに区切り、何個分かを数えます。",
+        "姉と弟は合わせて36枚のカードを持っています。姉の方が8枚多いとき、姉は何枚持っていますか。",
+        "姉の多い分を取り除きます。",
+        "弟の2倍　36 − 8 ＝ 28（枚）",
+        "弟の枚数　28 ÷ 2 ＝ 14（枚）",
+        "姉の枚数　14 ＋ 8 ＝ 22枚",
+      ],
+      [
+        "横を個数、縦を1個の値段にします。長方形の面積が代金です。",
+        "全部を安い方と考え、低い方の高さに横線を引きます。",
+        "上にはみ出す長方形の面積を、値段の差で割ると、高い方の個数が分かります。",
+        "80円の鉛筆と120円のペンを合わせて10本買い、960円払いました。ペンは何本ですか。",
+        "全部を鉛筆とした代金との差に注目します。",
+        "全部鉛筆　80 × 10 ＝ 800（円）",
+        "差の面積　960 − 800 ＝ 160（円）",
+        "ペン　160 ÷（120 − 80）＝ 4本",
+      ],
+      [
+        "小さい値を左、大きい値を右に置き、平均を支点にします。",
+        "それぞれの値と平均との差を、支点からの距離として書きます。",
+        "左右で「量 × 距離」が等しくなります。量の比は、距離の比を逆にしたものです。",
+        "4％と10％の食塩水を混ぜて、6％の食塩水を300g作ります。4％の食塩水は何g必要ですか。",
+        "平均に近い4％の方を多く使います。",
+        "距離の比　（6 − 4）：（10 − 6）＝ 2：4",
+        "重さの比　4：2 ＝ 2：1",
+        "4％の食塩水　300 ÷ 3 × 2 ＝ 200g",
+      ],
+      [
+        "横に時間、縦に家からの距離をとります。出発する時刻と場所に点を打ちます。",
+        "進む向きに合わせて線を引きます。速いほど傾きは急になり、止まっている間は横線になります。",
+        "線の交点は同じ時刻に同じ場所にいることを表します。交点から下に線を引き、時刻を読みます。",
+        "1200m離れた家と駅から、兄は家から毎分80m、妹は駅から毎分40mで同時に向かい合って歩きます。何分後に出会いますか。",
+        "交点までに進んだ道のりの和は1200mです。",
+        "1分で縮まる距離　80 ＋ 40 ＝ 120（m）",
+        "出会うまで　1200 ÷ 120 ＝ 10分",
+        "家からの距離　80 × 10 ＝ 800m",
+      ],
+      [
+        "全員を長方形で囲み、2つの条件を円で表します。",
+        "両方に当てはまる人数を、重なりに先に入れます。各円の人数からその数を引くと、片方だけの人数です。",
+        "円の外はどちらにも当てはまらない人です。4つの部分の和が全員の人数になります。",
+        "40人のうち、犬が好きな人は23人、猫が好きな人は19人で、両方好きな人は8人です。どちらも好きでない人は何人ですか。",
+        "重なりの8人を二度数えないようにします。",
+        "犬だけ　23 − 8 ＝ 15（人）",
+        "猫だけ　19 − 8 ＝ 11（人）",
+        "どちらも好きでない　40 − 15 − 8 − 11 ＝ 6人",
+      ],
+      [
+        "最初に選べるものを順に並べ、そこから次に選べるものへ枝を伸ばします。",
+        "同じものを使えない場合は、すでに選んだものを次の枝から外します。",
+        "枝の先を数えます。表にするときは、行を最初の選択、列を次の選択とし、使えないマスを消します。",
+        "1、2、3のカードが1枚ずつあります。2枚を並べてできる2けたの整数は何通りですか。",
+        "十の位を先に決め、残った数字を並べます。",
+        "十の位が1　12、13",
+        "十の位が2　21、23　／　3　31、32",
+        "全部で　2 × 3 ＝ 6通り",
+      ],
+    ];
+    const B = "#2662aa",
+      O = "#ac501e",
+      N = "#253e5c",
+      F = "#dbeafc",
+      G = "#ffe4ce";
+    function fig(i, e) {
+      let s = "",
+        t = (x, y, v, c = N) =>
+          (s +=
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="middle" fill="' +
+            c +
+            '">' +
+            v +
+            "</text>"),
+        l = (x, y, X, Y, c = N, d = "") =>
+          (s +=
+            '<path d="M' +
+            x +
+            " " +
+            y +
+            "L" +
+            X +
+            " " +
+            Y +
+            '" stroke="' +
+            c +
+            '" stroke-width="2" stroke-dasharray="' +
+            d +
+            '"/>'),
+        r = (x, y, w, h, f, c) =>
+          (s +=
+            '<rect x="' +
+            x +
+            '" y="' +
+            y +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" fill="' +
+            f +
+            '" stroke="' +
+            c +
+            '" stroke-width="1.6"/>');
+      if (i === 0) {
+        for (let j = 0; j < 2; j++) {
+          let y = 42 + j * 63;
+          t(34, y + 18, (e ? ["姉", "弟"] : ["多い方", "少ない方"])[j]);
+          r(74, y, 168, 26, F, B);
+          t(158, y + 18, e ? "14枚" : "同じ長さ", B);
+        }
+        r(242, 42, 96, 26, G, O);
+        t(290, 60, e ? "8枚" : "差", O);
+        l(242, 70, 242, 140, N, "4 4");
+        t(202, 22, e ? "合計 36枚" : "合計 ＝ 短い方の2倍 ＋ 差");
+      }
+      if (i === 1) {
+        r(70, 63, 255, 76, F, B);
+        r(223, 25, 102, 38, G, O);
+        l(70, 63, 325, 63, N, "4 4");
+        t(38, 68, e ? "80円" : "安い方");
+        t(38, 30, e ? "120円" : "高い方");
+        l(70, 25, 221, 25, N, "3 4");
+        t(274, 49, e ? "160円" : "差の面積", O);
+        t(194, 105, e ? "800円" : "全部を安い方にした代金", B);
+        t(195, 162, e ? "合わせて10本" : "全体の個数");
+        t(274, 17, e ? "4本" : "高い方の数");
+      }
+      if (i === 2) {
+        l(24, 91, 350, 91);
+        r(48, 34, 52, 56, F, B);
+        r(287, 62, 52, 28, G, O);
+        t(74, 24, e ? "200g" : "左の量", B);
+        t(313, 52, e ? "100g" : "右の量", O);
+        s += '<path d="M154 92L140 115H168Z" fill="#526987"/>';
+        t(74, 115, e ? "4％" : "小");
+        t(154, 137, e ? "6％" : "平均");
+        t(313, 115, e ? "10％" : "大");
+        t(114, 82, e ? "2" : "差", B);
+        t(232, 82, e ? "4" : "差", O);
+        t(
+          189,
+          163,
+          e ? "200 × 2 ＝ 100 × 4" : "左の量 × 左の差 ＝ 右の量 × 右の差",
+        );
+      }
+      if (i === 3) {
+        l(68, 19, 68, 140);
+        l(68, 140, 345, 140);
+        l(68, 140, 278, 20, B);
+        l(68, 20, 334, 96, O);
+        l(208, 60, 208, 140, N, "4 3");
+        l(68, 60, 208, 60, N, "4 3");
+        s += '<circle cx="208" cy="60" r="4" fill="#172744"/>';
+        t(33, 25, e ? "1200m" : "駅");
+        t(33, 65, e ? "800m" : "位置");
+        t(36, 144, "家");
+        t(208, 161, e ? "10分" : "出会う時刻");
+        t(316, 161, "時間");
+        t(303, 29, e ? "兄" : "家から", B);
+        t(302, 113, e ? "妹" : "駅から", O);
+      }
+      if (i === 4) {
+        r(12, 7, 350, 157, "white", N);
+        for (let j = 0; j < 2; j++)
+          s +=
+            '<circle cx="' +
+            (139 + j * 96) +
+            '" cy="87" r="68" fill="' +
+            [B, O][j] +
+            '" fill-opacity=".10" stroke="' +
+            [B, O][j] +
+            '" stroke-width="2"/>';
+        [
+          e ? "15人" : "左だけ",
+          e ? "8人" : "両方",
+          e ? "11人" : "右だけ",
+        ].forEach((v, j) => t(113 + 74 * j, 93, v));
+        t(57, 31, e ? "犬 23人" : "条件Ａ", B);
+        t(313, 31, e ? "猫 19人" : "条件Ｂ", O);
+        t(310, 153, e ? "6人" : "どちらもない");
+      }
+      if (i === 5) {
+        for (let j = 0; j < 3; j++) {
+          let y = 38 + j * 51;
+          l(25, 89, 94, y, B);
+          t(108, y + 5, e ? j + 1 : "ABC"[j], B);
+          [0, 1, 2]
+            .filter((k) => k !== j)
+            .forEach((k, m) => {
+              let z = y + 13 * (2 * m - 1);
+              l(122, y, 210, z, O);
+              t(225, z + 5, e ? k + 1 : "ABC"[k], O);
+              t(306, z + 5, e ? 10 * (j + 1) + k + 1 : "ABC"[j] + "ABC"[k]);
+            });
+        }
+        t(55, 14, e ? "十の位" : "1つ目");
+        t(182, 14, e ? "一の位" : "2つ目");
+      }
+      return (
+        '<svg viewBox="0 0 375 172" role="img" aria-label="' +
+        names[i] +
+        (e ? "の例" : "の描き方") +
+        '">' +
+        s +
+        "</svg>"
+      );
+    }
+    const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+      pick = (a) => a[R(0, a.length - 1)];
+    function make(i, j) {
+      let x = R(6, 21),
+        y = R(3, 12),
+        n = x + y,
+        p = R(2, 5),
+        q = p + R(1, 4),
+        k = R(3, 9),
+        a = 10 * p,
+        b = 10 * q,
+        h = a * x + b * y;
+      if (i === 0) {
+        let [u, v, z] = [
+            ["赤い玉", "白い玉", "個"],
+            ["兄のカード", "弟のカード", "枚"],
+            ["赤いリボン", "青いリボン", "cm"],
+            ["姉の貯金", "妹の貯金", "円"],
+            ["午前の来場者", "午後の来場者", "人"],
+          ][j % 5],
+          f = j % 5 === 3 ? 100 : 1,
+          A = x * f,
+          D = y * f;
+        if (j < 4)
+          return [
+            u +
+              "と" +
+              v +
+              "は合わせて" +
+              (2 * A + D) +
+              z +
+              "で、" +
+              u +
+              "の方が" +
+              D +
+              z +
+              (z === "cm" ? "長いです。" : "多いです。") +
+              (j % 2 ? v : u) +
+              "は何" +
+              z +
+              "ですか。",
+            "（" +
+              (2 * A + D) +
+              (j % 2 ? " − " : " ＋ ") +
+              D +
+              "）÷ 2 ＝ " +
+              (j % 2 ? A : A + D) +
+              z,
+          ];
+        let m = j < 7 ? 1 : p,
+          M = j < 7 ? p : q,
+          d = j % 2 === 0;
+        return [
+          u +
+            "と" +
+            v +
+            "の比は" +
+            M +
+            "：" +
+            m +
+            "で、" +
+            (d ? "差は" : "合計は") +
+            (d ? M - m : M + m) * A +
+            z +
+            "です。" +
+            (j % 3 ? v : u) +
+            "は何" +
+            z +
+            "ですか。",
+          (d ? M - m : M + m) * A +
+            " ÷（" +
+            M +
+            (d ? " − " : " ＋ ") +
+            m +
+            "）× " +
+            (j % 3 ? m : M) +
+            " ＝ " +
+            A * (j % 3 ? m : M) +
+            z,
+        ];
+      }
+      if (i === 1) {
+        let [u, v, z] = [
+          ["鉛筆", "ペン", "本"],
+          ["あめ", "チョコ", "個"],
+          ["はがき", "切手", "枚"],
+          ["みかん", "りんご", "個"],
+          ["ノート", "絵本", "冊"],
+        ][j % 5];
+        if (j === 3 || j === 7)
+          return [
+            "つるとかめが合わせて" +
+              n +
+              "匹いて、足は全部で" +
+              (2 * x + 4 * y) +
+              "本です。" +
+              (j === 3 ? "かめ" : "つる") +
+              "は何匹ですか。",
+            (j === 3
+              ? "（" + (2 * x + 4 * y) + " − 2 × " + n
+              : "（4 × " + n + " − " + (2 * x + 4 * y)) +
+              "）÷ 2 ＝ " +
+              (j === 3 ? y : x) +
+              "匹",
+          ];
+        if (j >= 8) {
+          let m = R(61, 78),
+            l = m - y,
+            H = m + x;
+          return [
+            "テストで、平均" +
+              l +
+              "点の組と平均" +
+              H +
+              "点の組が合わせて" +
+              n +
+              "人います。全員の平均は" +
+              m +
+              "点です。平均" +
+              H +
+              "点の組は何人ですか。",
+            "（" +
+              m +
+              " − " +
+              l +
+              "）× " +
+              n +
+              " ÷（" +
+              H +
+              " − " +
+              l +
+              "）＝ " +
+              y +
+              "人",
+          ];
+        }
+        return [
+          a +
+            "円の" +
+            u +
+            "と" +
+            b +
+            "円の" +
+            v +
+            "を計" +
+            n +
+            z +
+            "買うと、代金は" +
+            h +
+            "円でした。" +
+            (j % 2 ? u : v) +
+            "は何" +
+            z +
+            "買いましたか。",
+          (j % 2
+            ? "（" + b + " × " + n + " − " + h
+            : "（" + h + " − " + a + " × " + n) +
+            "）÷ " +
+            (b - a) +
+            " ＝ " +
+            (j % 2 ? x : y) +
+            z,
+        ];
+      }
+      if (i === 2) {
+        let d = R(1, 4),
+          g = d + R(1, 4),
+          low = j % 2 ? R(55, 72) : R(2, 6),
+          mid = low + d,
+          high = mid + g,
+          w = j % 2 ? k : 10 * k,
+          T = w * (d + g),
+          z = j % 2 ? "人" : "g",
+          L = j % 3 !== 1;
+        let question =
+          j % 2
+            ? "平均" +
+              low +
+              "点のA組と平均" +
+              high +
+              "点のB組は計" +
+              T +
+              "人で、全体の平均は" +
+              mid +
+              "点です。" +
+              (L ? "A" : "B") +
+              "組は何人ですか。"
+            : low +
+              "％と" +
+              high +
+              "％の食塩水を混ぜ、" +
+              mid +
+              "％の食塩水を" +
+              T +
+              "g作ります。" +
+              (L ? low : high) +
+              "％の食塩水は何g使いますか。";
+        return [
+          question,
+          "量の比 " +
+            g +
+            "：" +
+            d +
+            "　" +
+            T +
+            " ÷ " +
+            (g + d) +
+            " × " +
+            (L ? g : d) +
+            " ＝ " +
+            w * (L ? g : d) +
+            z,
+        ];
+      }
+      if (i === 3) {
+        let v = R(4, 7) * 10,
+          V = v + 10 * p,
+          t = R(6, 18),
+          D = (v + V) * t;
+        if (j < 4)
+          return [
+            D +
+              "m離れた家と駅から、兄は家から毎分" +
+              V +
+              "m、妹は駅から毎分" +
+              v +
+              "mで同時に向かい合って歩きます。" +
+              (j % 2
+                ? "出会うまでに兄は何m進みますか。"
+                : "何分後に出会いますか。"),
+            D +
+              " ÷（" +
+              V +
+              " ＋ " +
+              v +
+              "）" +
+              (j % 2 ? "× " + V : "") +
+              " ＝ " +
+              (j % 2 ? t * V + "m" : t + "分"),
+          ];
+        if (j < 8) {
+          let delay = p * k;
+          return [
+            "妹が毎分" +
+              v +
+              "mで家を出て、" +
+              delay +
+              "分後に兄が同じ道を毎分" +
+              V +
+              "mで追います。" +
+              (j % 2
+                ? "家から何mの所で追いつきますか。"
+                : "兄の出発から何分後に追いつきますか。"),
+            v +
+              " × " +
+              delay +
+              " ÷ " +
+              (V - v) +
+              (j % 2 ? " × " + V : "") +
+              " ＝ " +
+              (j % 2 ? (v * k * V) / 10 + "m" : (v * k) / 10 + "分"),
+          ];
+        }
+        return [
+          "家から" +
+            (D + v * k) +
+            "m離れた駅へ毎分" +
+            v +
+            "mで歩き始めました。" +
+            k +
+            "分後、兄が駅から毎分" +
+            V +
+            "mで向かってきました。兄の出発から何分後に出会いますか。",
+          "（" +
+            (D + v * k) +
+            " − " +
+            v +
+            " × " +
+            k +
+            "）÷ " +
+            (v + V) +
+            " ＝ " +
+            t +
+            "分",
+        ];
+      }
+      if (i === 4) {
+        let [u, v] = [
+            ["犬", "猫"],
+            ["野球", "サッカー"],
+            ["算数", "国語"],
+            ["夏", "冬"],
+            ["りんご", "みかん"],
+          ][j % 5],
+          A = x + k,
+          B = y + k,
+          T = n + k + p,
+          U = n + k;
+        let base =
+          T +
+          "人のうち、" +
+          u +
+          "が好きな人は" +
+          A +
+          "人、" +
+          v +
+          "が好きな人は" +
+          B +
+          "人です。";
+        return [
+          base +
+            [
+              "両方好きな人が" +
+                k +
+                "人なら、どちらも好きでない人は何人ですか。",
+              "どちらも好きでない人が" +
+                p +
+                "人なら、両方好きな人は何人ですか。",
+              "両方好きな人が" + k + "人なら、片方だけ好きな人は何人ですか。",
+              "どちらも好きでない人が" +
+                p +
+                "人なら、" +
+                u +
+                "だけが好きな人は何人ですか。",
+              "両方好きな人が" +
+                k +
+                "人なら、少なくとも一方が好きな人は何人ですか。",
+            ][j % 5],
+          [
+            T + " −（" + A + " ＋ " + B + " − " + k + "）＝ " + p,
+            A + " ＋ " + B + " −（" + T + " − " + p + "）＝ " + k,
+            A + " ＋ " + B + " − 2 × " + k + " ＝ " + n,
+            T + " − " + p + " − " + B + " ＝ " + x,
+            A + " ＋ " + B + " − " + k + " ＝ " + U,
+          ][j % 5] + "人",
+        ];
+      }
+      let m = R(4, 7),
+        digits = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, m)
+          .sort(),
+        ev = digits.filter((z) => z % 2 === 0).length;
+      if (j < 2)
+        return [
+          (j
+            ? "シャツが" + p + "種類、ズボンが" + q + "種類"
+            : "パンが" + p + "種類、飲み物が" + q + "種類") +
+            "あります。それぞれ1種類ずつ選ぶ方法は何通りですか。",
+          p + " × " + q + " ＝ " + p * q + "通り",
+        ];
+      if (j < 5) {
+        let z = j === 2 ? 2 : 3;
+        return [
+          digits.join("、") +
+            "のカードが1枚ずつあります。" +
+            z +
+            "枚を並べてできる" +
+            z +
+            "けたの整数は何通りですか。",
+          m +
+            " × " +
+            (m - 1) +
+            (z === 3 ? " × " + (m - 2) : "") +
+            " ＝ " +
+            m * (m - 1) * (z === 3 ? m - 2 : 1) +
+            "通り",
+        ];
+      }
+      if (j === 5 || j === 6) {
+        let c = j === 5 ? ev : m - ev;
+        if (!c) return make(i, j);
+        return [
+          digits.join("、") +
+            "のカードが1枚ずつあります。2枚を並べてできる2けたの" +
+            (j === 5 ? "偶数" : "奇数") +
+            "は何通りですか。",
+          "一の位から決めると、" +
+            c +
+            " × " +
+            (m - 1) +
+            " ＝ " +
+            c * (m - 1) +
+            "通り",
+        ];
+      }
+      if (j === 7)
+        return [
+          "0から" +
+            m +
+            "までの数字のカードが1枚ずつあります。2枚を並べてできる2けたの整数は何通りですか。",
+          "十の位に0は使えないので、" + m + " × " + m + " ＝ " + m * m + "通り",
+        ];
+      if (j === 8)
+        return [
+          m + "人の中から、図書係を2人選びます。選び方は何通りですか。",
+          "順番を区別しないので、" +
+            m +
+            " × " +
+            (m - 1) +
+            " ÷ 2 ＝ " +
+            (m * (m - 1)) / 2 +
+            "通り",
+        ];
+      let sum = R(5, 10),
+        pairs = [];
+      for (let a = 1; a <= 6; a++)
+        if (sum - a > 0 && sum - a <= 6)
+          pairs.push("(" + a + "," + (sum - a) + ")");
+      return [
+        "赤と白のさいころを1個ずつ投げます。出た目の和が" +
+          sum +
+          "になる組み合わせは何通りですか。",
+        pairs.join(" ") + " の" + pairs.length + "通り",
+      ];
+    }
+    const $ = (s) => document.querySelector(s),
+      cache = [];
+    let mode = 0,
+      show = false;
+    function fresh() {
+      let set = [],
+        old = cache[mode] || [];
+      for (let j = 0; j < 10; j++) {
+        let a;
+        do {
+          a = make(mode, j);
+        } while (set.some((b) => b[0] === a[0]) || old[j]?.[0] === a[0]);
+        set.push(a);
+      }
+      cache[mode] = set;
+    }
+    function mini(i, j, Q, A) {
+      let nums = (str) => str.match(/\d+/g).map(Number),
+        a = nums(Q),
+        b = nums(A),
+        ans = b.at(-1),
+        [u, v, w, z] = a,
+        S = "";
+      function line(x, y, X, Y, c = N, d = "") {
+        S +=
+          '<path d="M' +
+          x +
+          " " +
+          y +
+          "L" +
+          X +
+          " " +
+          Y +
+          '" stroke="' +
+          c +
+          '" stroke-width="1.6" stroke-dasharray="' +
+          d +
+          '"/>';
+      }
+      function label(x, y, val, c = N) {
+        S +=
+          '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" text-anchor="middle" fill="' +
+          c +
+          '">' +
+          val +
+          "</text>";
+      }
+      function box(x, y, W, H, f = F, c = B) {
+        S +=
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          W +
+          '" height="' +
+          H +
+          '" fill="' +
+          f +
+          '" stroke="' +
+          c +
+          '"/>';
+      }
+      if (i === 0) {
+        let m = j < 4 ? (u - v) / 2 : (w / (j % 2 ? u + v : u - v)) * v,
+          M = j < 4 ? m + v : (m * u) / v,
+          L = (138 * m) / M;
+        box(9, 4, L, 10);
+        box(9 + L, 4, 138 - L, 10, G, O);
+        box(9, 33, L, 10);
+        if (j >= 4)
+          for (let k = 1; k < u; k++) {
+            line(9 + (138 * k) / u, 4, 9 + (138 * k) / u, 14);
+            if (k < v) line(9 + (138 * k) / u, 33, 9 + (138 * k) / u, 43);
+          }
+        label(9 + L / 2, 28, m, B);
+        label(78 + L / 2, 28, "＋" + (M - m), O);
+      }
+      if (i === 1) {
+        let [l, h, n] = [u, v, w],
+          count = j % 2 ? n - ans : ans;
+        if (j === 3 || j === 7) {
+          l = 2;
+          h = 4;
+          n = u;
+          count = j === 3 ? ans : n - ans;
+        }
+        if (j >= 8) count = ans;
+        let X = 29 + 118 * (1 - count / n),
+          Y = 4 + (30 * (h - l)) / h;
+        box(29, Y, 118, 34 - Y);
+        box(X, 4, 147 - X, Y - 4, G, O);
+        line(29, 4, X, 4, N, "3 3");
+        label(13, 12, h);
+        label(13, 37, l);
+        label(29 + (X - 29) / 2, 51, n - count, B);
+        label((147 + X) / 2, 51, count, O);
+      }
+      if (i === 2) {
+        let mid = j % 2 ? z : w,
+          T = j % 2 ? w : z,
+          X = 16 + (124 * (mid - u)) / (v - u);
+        line(16, 22, 140, 22);
+        line(X, 22, X - 5, 33);
+        line(X, 22, X + 5, 33);
+        label(16, 14, (T * b[0]) / (b[0] + b[1]), B);
+        label(140, 14, (T * b[1]) / (b[0] + b[1]), O);
+        label(16, 47, u);
+        label(X, 47, mid);
+        label(140, 47, v);
+      }
+      if (i === 3) {
+        let chase = j >= 4 && j < 8,
+          delay = j < 4 ? 0 : chase ? v : w,
+          slow = j < 4 ? w : chase ? u : v,
+          fast = j < 4 ? v : chase ? w : z,
+          time = chase
+            ? (slow * delay) / (fast - slow)
+            : (u - delay * slow) / (slow + fast),
+          X = 10 + (101 * delay) / (delay + time),
+          Y = chase ? 10 : 45 - (39 * slow * (time + delay)) / u;
+        line(10, 3, 10, 45);
+        line(10, 45, 149, 45);
+        line(10, 45, 111, Y, chase ? O : B);
+        line(X, chase ? 45 : 6, 111, Y, chase ? B : O);
+        if (!chase && delay) line(10, 6, X, 6, O, "3 2");
+        line(111, Y, 111, 45, N, "3 2");
+        label(111, 57, time + delay + "分");
+        if (delay) label(X, 57, delay);
+      }
+      if (i === 4) {
+        let c = [z, v + w - u + z, z, v + w - u + z, z][j % 5];
+        box(2, 1, 152, 55, "white", N);
+        for (let k = 0; k < 2; k++)
+          S +=
+            '<ellipse cx="' +
+            (49 + 40 * k) +
+            '" cy="28" rx="39" ry="24" stroke="' +
+            [B, O][k] +
+            '" fill="' +
+            [B, O][k] +
+            '" fill-opacity=".08"/>';
+        label(36, 33, v - c);
+        label(69, 33, c);
+        label(102, 33, w - c);
+        label(139, 48, u - v - w + c);
+      }
+      if (i === 5) {
+        if (j === 9) {
+          for (let k = 1; k <= 6; k++) {
+            let x = 13 + 26 * (k - 1);
+            box(x - 12, 6, 24, 21);
+            box(x - 12, 27, 24, 21, G, O);
+            label(x, 21, k);
+            label(x, 42, u - k > 0 && u - k <= 6 ? u - k : "–");
+          }
+        } else {
+          let factors = b.slice(0, -1),
+            L = factors.length === 3 && j !== 8 ? 48 : 73;
+          factors.slice(0, j === 8 ? 2 : 3).forEach((n, k) => {
+            let x = 6 + k * L;
+            for (let h = 0; h < n; h++)
+              line(x, 28, x + L - 12, 15 + (29 * (h + 0.5)) / n, k % 2 ? O : B);
+            label(x + L / 2, 12, n + "通り");
+          });
+        }
+      }
+      return (
+        '<svg class="mini" viewBox="0 0 156 59" aria-hidden="true">' +
+        S +
+        "</svg>"
+      );
+    }
+    function page(ans) {
+      let d = lessons[mode];
+      return (
+        "<article><header><h1>計算ノート｜文章題(1)</h1>" +
+        (ans ? "解答" : "名前　__________________") +
+        '</header><section><div class="lesson"><div><h2><b>0' +
+        (mode + 1) +
+        "</b>" +
+        names[mode] +
+        "のかき方</h2>" +
+        fig(mode, false) +
+        "<ol>" +
+        d
+          .slice(0, 3)
+          .map((v) => "<li>" + v + "</li>")
+          .join("") +
+        '</ol></div><div class="example"><h2>例題</h2>' +
+        d[3] +
+        fig(mode, true) +
+        "<p>" +
+        d[4] +
+        '</p><div class="result">' +
+        d.slice(5, 7).join("<br>") +
+        "<br><strong>" +
+        d[7] +
+        '</strong></div></div></div><div class="qs">' +
+        cache[mode]
+          .map(
+            ([q, a], j) =>
+              '<div class="q"><b>' +
+              (j + 1) +
+              "</b>" +
+              q +
+              (ans
+                ? '<div class="answer">' +
+                  mini(mode, j, q, a) +
+                  "<span>" +
+                  a +
+                  "</span></div>"
+                : "") +
+              "</div>",
+          )
+          .join("") +
+        "</div></section></article>"
+      );
+    }
+    function render() {
+      if (!cache[mode]) fresh();
+      document
+        .querySelectorAll("nav button")
+        .forEach((b, i) => b.setAttribute("aria-pressed", i === mode));
+      $("#view").innerHTML = page(show);
+      $(".paper").innerHTML = page(false) + page(true);
+      $("#show").textContent = show ? "問題を表示" : "解答を表示";
+    }
+    names.forEach((n, i) => {
+      let b = document.createElement("button");
+      b.innerHTML = "<small>0" + (i + 1) + "</small>" + n;
+      b.onclick = () => {
+        if (i !== mode) {
+          mode = i;
+          show = false;
+          render();
+        }
+      };
+      $("nav").append(b);
+    });
+    $("#show").onclick = () => {
+      show = !show;
+      render();
+    };
+    $("#print").onclick = () => window.print();
+    $("#reset").onclick = () => {
+      if (confirm(names[mode] + "の10問を新しい問題に入れ替えますか？")) {
+        fresh();
+        show = false;
+        render();
+      }
+    };
+    render();
+  </script>
+</html>

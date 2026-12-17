@@ -1,18 +1,487 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>けいさんノート｜文章題(2)</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:#192d48;font:15px/1.7 Arial,"Yu Gothic",Meiryo,sans-serif}main{display:grid;grid-template-columns:190px minmax(0,1040px);gap:24px;max-width:1310px;margin:26px auto;padding:0 20px}aside{position:sticky;top:22px;align-self:start;background:white;border:1px solid #dbe2ec;padding:15px;border-radius:12px}nav{display:grid;gap:5px;margin-bottom:20px}button{font:inherit;font-weight:600;color:inherit;cursor:pointer;width:100%;padding:10px 4px;background:white;border:1px solid #ccd7e4;border-radius:7px}nav button{border-color:transparent;text-align:left;padding-left:12px}small{margin-right:11px;font:12px Arial;opacity:.75}button:hover{background:#edf4ff}button[aria-pressed=true]{color:#174ab1;background:#e7efff}#show{background:#2454bc;color:white}#print{margin-top:9px}.reset{margin-top:38px;border-top:1px solid #dce3eb;padding-top:20px}.reset button{color:#914637;font-size:14px}
-article{background:white;padding:3%;box-shadow:0 3px 19px #2038500c;border:1px solid #dae1eb}header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;padding-bottom:12px;margin-bottom:15px;font-size:13px}h1{font-size:21px;margin:0}section{display:grid;grid-template-columns:1fr 1fr}.lesson{padding-right:6%;border-right:1px solid #cfd9e6;display:grid;grid-template-rows:1fr 1fr}.example{border-top:1px solid #b9c9dc;padding-top:20px}h2{margin:0 0 12px;font-size:19px}h2 b{font-size:.74em;margin-right:12px;color:#2454bc}svg{display:block;width:100%;margin:16px auto;max-height:205px;font:15px Arial,sans-serif}ol{margin:0;padding-left:1.6em}li{margin-bottom:10px;padding-left:4px}li::marker,.answer,strong{color:#174da3;font-weight:bold}.qs{padding-left:5%;display:grid;grid-template-rows:repeat(10,1fr)}.q{position:relative;padding:7px 0 8px 28px;min-height:126px;border-bottom:1px solid #dce3ed;font-size:14px}.q b{position:absolute;left:0;color:#61758e;font:14px/1.7 Arial}.answer{font-size:.94em;margin-top:5px}.result{background:#f0f5fd;padding:14px 18px;line-height:2}.paper{display:none}
-@media screen and (max-width:1050px){main{display:block;margin:12px auto;padding:0 10px}aside{position:static;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap}nav{width:100%;grid-template-columns:repeat(3,1fr);margin:0}aside>button,.reset{width:auto;padding:7px 12px}#print,.reset{margin:0}.reset{margin-left:auto;padding:0;border:0}.reset button{padding:8px}button{font-size:13px}}
-@media screen and (max-width:680px){section{display:block}.lesson{border:0;padding:0;display:block}.example{margin:20px 0}.qs{padding:0}.q{min-height:105px}h1{font-size:17px}header{flex-wrap:wrap}small{display:none}nav button{text-align:center;padding:7px 0}aside{padding:8px}article{padding:16px}}
-@page{size:A4 portrait;margin:10mm}
-@media print{body{background:white;font-size:9.5pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{display:none}.paper{display:block}article{padding:0;box-shadow:none;border:0;height:275mm}article+article{break-before:page}header{height:11mm;margin:0 0 3mm;padding:0 0 2mm;font-size:9pt}h1{font-size:14pt}section{height:260mm}.q{min-height:0;font-size:8.8pt;line-height:1.45;padding:1.5mm 0 0 5mm}.q b{font-size:8pt}.answer{margin-top:1mm;font-size:8.4pt}h2{font-size:12pt;margin-bottom:3mm}svg{height:40mm;margin:3mm auto}.example{padding-top:4mm}.result{padding:2mm 3mm}li{margin-bottom:2mm}}
-.answer{display:flex;align-items:center;gap:3%}.mini{width:36%;flex:none;margin:0;font-size:13px}.qs,.lesson{min-width:0}
-@media print{.answer{font-size:7.8pt;line-height:1.3;margin-top:.5mm}.mini{height:9mm;width:30%}.paper article+article .q{font-size:8.1pt;line-height:1.3;padding-top:1mm}.paper article+article .qs{grid-template-rows:repeat(10,auto)}}
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>けいさんノート｜文章題(2)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #edf1f6;
+      color: #192d48;
+      font:
+        15px/1.7 Arial,
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1040px);
+      gap: 24px;
+      max-width: 1310px;
+      margin: 26px auto;
+      padding: 0 20px;
+    }
+    aside {
+      position: sticky;
+      top: 22px;
+      align-self: start;
+      background: white;
+      border: 1px solid #dbe2ec;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    nav {
+      display: grid;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: inherit;
+      cursor: pointer;
+      width: 100%;
+      padding: 10px 4px;
+      background: white;
+      border: 1px solid #ccd7e4;
+      border-radius: 7px;
+    }
+    nav button {
+      border-color: transparent;
+      text-align: left;
+      padding-left: 12px;
+    }
+    small {
+      margin-right: 11px;
+      font: 12px Arial;
+      opacity: 0.75;
+    }
+    button:hover {
+      background: #edf4ff;
+    }
+    button[aria-pressed="true"] {
+      color: #174ab1;
+      background: #e7efff;
+    }
+    #show {
+      background: #2454bc;
+      color: white;
+    }
+    #print {
+      margin-top: 9px;
+    }
+    .reset {
+      margin-top: 38px;
+      border-top: 1px solid #dce3eb;
+      padding-top: 20px;
+    }
+    .reset button {
+      color: #914637;
+      font-size: 14px;
+    }
+    article {
+      background: white;
+      padding: 3%;
+      box-shadow: 0 3px 19px #2038500c;
+      border: 1px solid #dae1eb;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .lesson {
+      padding-right: 6%;
+      border-right: 1px solid #cfd9e6;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+    }
+    .example {
+      border-top: 1px solid #b9c9dc;
+      padding-top: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    h2 b {
+      font-size: 0.74em;
+      margin-right: 12px;
+      color: #2454bc;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      margin: 16px auto;
+      max-height: 205px;
+      font:
+        15px Arial,
+        sans-serif;
+    }
+    ol {
+      margin: 0;
+      padding-left: 1.6em;
+    }
+    li {
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+    li::marker,
+    .answer,
+    strong {
+      color: #174da3;
+      font-weight: bold;
+    }
+    .qs {
+      padding-left: 5%;
+      display: grid;
+      grid-template-rows: repeat(10, 1fr);
+    }
+    .q {
+      position: relative;
+      padding: 7px 0 8px 28px;
+      min-height: 126px;
+      border-bottom: 1px solid #dce3ed;
+      font-size: 14px;
+    }
+    .q b {
+      position: absolute;
+      left: 0;
+      color: #61758e;
+      font: 14px/1.7 Arial;
+    }
+    .answer {
+      font-size: 0.94em;
+      margin-top: 5px;
+    }
+    .result {
+      background: #f0f5fd;
+      padding: 14px 18px;
+      line-height: 2;
+    }
+    .paper {
+      display: none;
+    }
+    @media screen and (max-width: 1050px) {
+      main {
+        display: block;
+        margin: 12px auto;
+        padding: 0 10px;
+      }
+      aside {
+        position: static;
+        margin-bottom: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      nav {
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+      }
+      aside > button,
+      .reset {
+        width: auto;
+        padding: 7px 12px;
+      }
+      #print,
+      .reset {
+        margin: 0;
+      }
+      .reset {
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+      }
+      .reset button {
+        padding: 8px;
+      }
+      button {
+        font-size: 13px;
+      }
+    }
+    @media screen and (max-width: 680px) {
+      section {
+        display: block;
+      }
+      .lesson {
+        border: 0;
+        padding: 0;
+        display: block;
+      }
+      .example {
+        margin: 20px 0;
+      }
+      .qs {
+        padding: 0;
+      }
+      .q {
+        min-height: 105px;
+      }
+      h1 {
+        font-size: 17px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      small {
+        display: none;
+      }
+      nav button {
+        text-align: center;
+        padding: 7px 0;
+      }
+      aside {
+        padding: 8px;
+      }
+      article {
+        padding: 16px;
+      }
+    }
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background: white;
+        font-size: 9.5pt;
+        line-height: 1.55;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      main {
+        display: none;
+      }
+      .paper {
+        display: block;
+      }
+      article {
+        padding: 0;
+        box-shadow: none;
+        border: 0;
+        height: 275mm;
+      }
+      article + article {
+        break-before: page;
+      }
+      header {
+        height: 11mm;
+        margin: 0 0 3mm;
+        padding: 0 0 2mm;
+        font-size: 9pt;
+      }
+      h1 {
+        font-size: 14pt;
+      }
+      section {
+        height: 260mm;
+      }
+      .q {
+        min-height: 0;
+        font-size: 8.8pt;
+        line-height: 1.45;
+        padding: 1.5mm 0 0 5mm;
+      }
+      .q b {
+        font-size: 8pt;
+      }
+      .answer {
+        margin-top: 1mm;
+        font-size: 8.4pt;
+      }
+      h2 {
+        font-size: 12pt;
+        margin-bottom: 3mm;
+      }
+      svg {
+        height: 40mm;
+        margin: 3mm auto;
+      }
+      .example {
+        padding-top: 4mm;
+      }
+      .result {
+        padding: 2mm 3mm;
+      }
+      li {
+        margin-bottom: 2mm;
+      }
+    }
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 3%;
+    }
+    .mini {
+      width: 36%;
+      flex: none;
+      margin: 0;
+      font-size: 13px;
+    }
+    .qs,
+    .lesson {
+      min-width: 0;
+    }
+    @media print {
+      .answer {
+        font-size: 7.8pt;
+        line-height: 1.3;
+        margin-top: 0.5mm;
+      }
+      .mini {
+        height: 9mm;
+        width: 30%;
+      }
+      .paper article + article .q {
+        font-size: 8.1pt;
+        line-height: 1.3;
+        padding-top: 1mm;
+      }
+      .paper article + article .qs {
+        grid-template-rows: repeat(10, auto);
+      }
+    }
 
-main{grid-template-columns:254px minmax(0,1040px);max-width:1360px}nav button{display:flex;align-items:center;padding:9px 4px;font-size:14px}small{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,white);min-width:32px;padding:9px 0;text-align:center;border-radius:7px;font:bold 15px Arial;opacity:1}nav button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 6%,white);border-color:var(--ink);color:var(--ink)}.answer{display:block}.answer span{display:block;color:#415875;font-weight:400}h2 b,.q b,li::marker,strong{color:var(--ink)}.lesson{grid-template-rows:auto 1fr;gap:26px}.result{background:color-mix(in srgb,var(--ink) 6%,white)}.q{min-height:114px}header{border-color:var(--ink)}.qs{grid-template-rows:repeat(10,auto)}.lesson svg{margin:12px auto}h3{font-size:15px;margin:12px 0 4px}p{margin:10px 0}
-@media(max-width:1050px){nav{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
-@media(max-width:680px){nav{grid-template-columns:1fr 1fr}nav button{font-size:11px;text-align:left}small{display:block;min-width:21px;margin-right:4px;font-size:12px}}
-@media print{.q{min-height:0;font-size:8.4pt}.lesson{gap:3mm}.lesson svg{height:34mm}.paper article+article .q{font-size:7.7pt}.answer{font-size:7.4pt}h3{font-size:10pt}section{grid-template-columns:47% 53%}.qs{padding-left:3%}}
-</style>
-<main><aside><nav></nav><button id="show">解答を表示</button><button id="print">印刷</button><div class="reset"><button id="reset">問題のリセット</button></div></aside><div id="view"></div></main><div class="paper"></div>
-<script src="app.js"></script></html>
+    main {
+      grid-template-columns: 254px minmax(0, 1040px);
+      max-width: 1360px;
+    }
+    nav button {
+      display: flex;
+      align-items: center;
+      padding: 9px 4px;
+      font-size: 14px;
+    }
+    small {
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 10%, white);
+      min-width: 32px;
+      padding: 9px 0;
+      text-align: center;
+      border-radius: 7px;
+      font: bold 15px Arial;
+      opacity: 1;
+    }
+    nav button[aria-pressed="true"] {
+      background: color-mix(in srgb, var(--ink) 6%, white);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .answer {
+      display: block;
+    }
+    .answer span {
+      display: block;
+      color: #415875;
+      font-weight: 400;
+    }
+    h2 b,
+    .q b,
+    li::marker,
+    strong {
+      color: var(--ink);
+    }
+    .lesson {
+      grid-template-rows: auto 1fr;
+      gap: 26px;
+    }
+    .result {
+      background: color-mix(in srgb, var(--ink) 6%, white);
+    }
+    .q {
+      min-height: 114px;
+    }
+    header {
+      border-color: var(--ink);
+    }
+    .qs {
+      grid-template-rows: repeat(10, auto);
+    }
+    .lesson svg {
+      margin: 12px auto;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 12px 0 4px;
+    }
+    p {
+      margin: 10px 0;
+    }
+    @media (max-width: 1050px) {
+      nav {
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      nav {
+        grid-template-columns: 1fr 1fr;
+      }
+      nav button {
+        font-size: 11px;
+        text-align: left;
+      }
+      small {
+        display: block;
+        min-width: 21px;
+        margin-right: 4px;
+        font-size: 12px;
+      }
+    }
+    @media print {
+      .q {
+        min-height: 0;
+        font-size: 8.4pt;
+      }
+      .lesson {
+        gap: 3mm;
+      }
+      .lesson svg {
+        height: 34mm;
+      }
+      .paper article + article .q {
+        font-size: 7.7pt;
+      }
+      .answer {
+        font-size: 7.4pt;
+      }
+      h3 {
+        font-size: 10pt;
+      }
+      section {
+        grid-template-columns: 47% 53%;
+      }
+      .qs {
+        padding-left: 3%;
+      }
+    }
+  </style>
+  <main>
+    <aside>
+      <nav></nav>
+      <button id="show">解答を表示</button><button id="print">印刷</button>
+      <div class="reset"><button id="reset">問題のリセット</button></div>
+    </aside>
+    <div id="view"></div>
+  </main>
+  <div class="paper"></div>
+  <script src="app.js"></script>
+</html>

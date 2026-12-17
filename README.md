@@ -19,12 +19,12 @@ ZIPをダブルクリックして展開し、最上位の index.html をブラ�
 
 「ファイル」→「フォルダーを開く」で keisan-note 全体を選びます。保存後にブラウザを再読み込みして確認します。再読み込みで問題が変わるため、残したい問題は先に印刷またはPDF保存してください。
 
-| 教材 | フォルダ | 編集箇所 |
-|---|---|---|
-| 方程式 | equations | index.html が画面、style.css が見た目と印刷、app.js が問題生成と操作 |
-| 図形 | geometry | index.html が画面、style.css が見た目と印刷、app.js が作図と問題生成 |
-| 文章題（1） | word-problems-01 | index.html 内の style が見た目、script が問題生成と図解 |
-| 文章題（2） | word-problems-02 | index.html が画面と見た目、app.js が分類・図解・問題生成 |
+| 教材        | フォルダ         | 編集箇所                                                             |
+| ----------- | ---------------- | -------------------------------------------------------------------- |
+| 方程式      | equations        | index.html が画面、style.css が見た目と印刷、app.js が問題生成と操作 |
+| 図形        | geometry         | index.html が画面、style.css が見た目と印刷、app.js が作図と問題生成 |
+| 文章題（1） | word-problems-01 | index.html 内の style が見た目、script が問題生成と図解              |
+| 文章題（2） | word-problems-02 | index.html が画面と見た目、app.js が分類・図解・問題生成             |
 
 ## GitHubで管理する
 

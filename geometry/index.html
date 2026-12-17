@@ -1,1 +1,39 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>けいさんノート | 図形</title><meta name="description" content="図形40問の問題・解答を作成して印刷。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232749dc'/%3E%3Cpath d='M9 9h14v14H9z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head><body><header class="top"><h1>けいさんノート <span>| 図形</span></h1></header><main><aside><button id="difficulty" aria-pressed="false">難問ver</button><button id="generate" class="primary">新しい40問をつくる</button><button id="answers" aria-pressed="false">解答を表示</button><label for="layout">用紙</label><select id="layout"><option value="compact">A4・40問</option><option value="roomy">A4・20問＋20問</option></select><label for="printMode">印刷</label><select id="printMode"><option value="duplex">問題と解答</option><option value="questions">問題のみ</option><option value="answers">解答のみ</option></select><button id="print" class="print">印刷 / PDF</button></aside><section id="pages" aria-live="polite"></section></main><div id="printPages" aria-hidden="true"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>けいさんノート | 図形</title>
+    <meta name="description" content="図形40問の問題・解答を作成して印刷。" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232749dc'/%3E%3Cpath d='M9 9h14v14H9z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>けいさんノート <span>| 図形</span></h1>
+    </header>
+    <main>
+      <aside>
+        <button id="difficulty" aria-pressed="false">難問ver</button
+        ><button id="generate" class="primary">新しい40問をつくる</button
+        ><button id="answers" aria-pressed="false">解答を表示</button
+        ><label for="layout">用紙</label
+        ><select id="layout">
+          <option value="compact">A4・40問</option>
+          <option value="roomy">A4・20問＋20問</option></select
+        ><label for="printMode">印刷</label
+        ><select id="printMode">
+          <option value="duplex">問題と解答</option>
+          <option value="questions">問題のみ</option>
+          <option value="answers">解答のみ</option></select
+        ><button id="print" class="print">印刷 / PDF</button>
+      </aside>
+      <section id="pages" aria-live="polite"></section>
+    </main>
+    <div id="printPages" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
